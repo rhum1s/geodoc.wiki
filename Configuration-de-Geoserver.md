@@ -1,0 +1,1 @@
+# Configuration de Geoserver (2.12.2)
