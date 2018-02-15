@@ -56,9 +56,7 @@ systemctl start tomcat
 systemctl enable tomcat
 ```
 
-Aller sur [http://localhost:8080/](http://localhost:8080/)
-
-Configuration TODO NON VALIDE
+Configuration minimale 
 ```bash
 sudo vi /opt/tomcat-latest/conf/tomcat-users.xml
 ```
@@ -75,6 +73,8 @@ sudo vi /opt/tomcat-latest/conf/server.xml
 ```bash
 <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000" redirectPort="8443" />
 ```
+
+Aller sur [http://localhost:8080/](http://localhost:8080/)
 
 __Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9__
 
