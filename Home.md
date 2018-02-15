@@ -10,6 +10,40 @@ javac -version
 
 ## Installation de tomcat7
 __For security reasons it is not recommended to run Tomcat as user root__
+```bash
+# Create new system user
+useradd -r tomcat9 --shell /bin/false
+# DL derniere version de Tomcat dans /opt
+wget http://***/tomcat-9/v9.0.0.M9/bin/apache-tomcat-9.0.0.M9.tar.gz
+# Create a symbolic link of the Tomcat directory to /opt/tomcat-latest and set the appropriate ownership
+ln -s apache-tomcat-9.*** tomcat-latest
+chown -hR tomcat9: tomcat-latest apache-tomcat-9.***
+# Tomcat can be started, stopped and restarted using the bash scripts located in the /opt/tomcat-latest/bin directory # or even better, we will create a systemd init file for that purpose
+vi /etc/systemd/system/tomcat.service
+
+[Unit]
+Description=Tomcat9
+After=network.target
+
+[Service]
+Type=forking
+User=tomcat9
+Group=tomcat9
+
+Environment=CATALINA_PID=/opt/tomcat-latest/tomcat9.pid
+Environment=JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
+Environment=CATALINA_HOME=/opt/tomcat-latest
+Environment=CATALINA_BASE=/opt/tomcat-latest
+Environment="CATALINA_OPTS=-Xms512m -Xmx512m"
+Environment="JAVA_OPTS=-Dfile.encoding=UTF-8 -Dnet.sf.ehcache.skipUpdateCheck=true -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled -XX:+UseParNewGC"
+
+ExecStart=/opt/tomcat-latest/bin/startup.sh
+ExecStop=/opt/tomcat-latest/bin/shutdown.sh
+
+[Install]
+WantedBy=multi-user.target
+```
+
 
 ## Archive geoserver
 unzip geoserver-2.12.2-war.zip
