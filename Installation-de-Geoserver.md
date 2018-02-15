@@ -1,8 +1,8 @@
 # Didacticiel d'installation testé avec Geoserver 2.12.2, Java Oracle JRE 8 et Tomcat 9
 
 ## Installation de Java (Oracle JRE 8)
-```bash
 Ajout du dépot Oracle
+```bash
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java8-set-default
