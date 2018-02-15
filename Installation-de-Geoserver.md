@@ -60,7 +60,7 @@ Aller sur [http://localhost:8080/](http://localhost:8080/)
 
 Configuration TODO NON VALIDE
 ```bash
-sudo vi /opt/tomcat-latest/conf/tomcat-users
+sudo vi /opt/tomcat-latest/conf/tomcat-users.xml
 ```
 ```bash
 <role rolename="manager-gui"/>
