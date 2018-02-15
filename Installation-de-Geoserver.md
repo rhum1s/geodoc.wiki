@@ -10,7 +10,7 @@ javac -version
 ```
 
 ## Installation de tomcat9
-__For security reasons it is not recommended to run Tomcat as user root__
+**For security reasons it is not recommended to run Tomcat as user root**
 ```bash
 # Create new system user
 useradd -r tomcat9 --shell /bin/false
@@ -76,7 +76,7 @@ sudo vi /opt/tomcat-latest/conf/server.xml
 
 Aller sur [http://localhost:8080/](http://localhost:8080/)
 
-__Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9__
+**Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9**
 
 ## Installation de geoserver WebARchive
 Télécharger puis décompresser l'archive et déplacer le dossier .war dans les webappp tomcat9
@@ -89,7 +89,7 @@ Apres quelques minutes aller sur [http://localhost:8080/geoserver](http://localh
 
 ## Installation de Java Advanced Imaging (JAI) 
 
-__! Stopper Tomcat! __
+**! Stopper Tomcat!** 
 
 L’API Java Advanced Imaging (JAI) est une bibliothèque de manipulation d’image avancé construit par Sun. GeoServer nécessite que JAI travaille avec des couvertures et les exploite pour la génération de la sortie WMS. Par défaut, GeoServer GeoServer est livré avec la versione pure de Java JAI, mais l’installation de la version native JAI dans votre JDK / JRE augmentera les performances de traitement d’image de façon significative. ([source](http://geoserver.geo-solutions.it/edu/fr/install_run/jai_io_install.html))
 
@@ -108,7 +108,7 @@ $ sudo rm jai-1_1_3-lib-linux-i586-jdk.bin
 ```bash
 
 Once the installation is complete, you may optionally remove the original JAI files from the GeoServer WEB-INF/lib folder:
-! NOTE PAS FAIT MAIS A TESTER SI SOUCIS !
+**! NOTE PAS FAIT MAIS A TESTER SI SOUCIS !**
 ```bash
 jai_core-x.y.z.jar
 # jai_imageio-x.y.jar
@@ -117,5 +117,5 @@ jai_codec-x.y.z.jar
 
 
 
-__ Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin__
+**Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin**
 
