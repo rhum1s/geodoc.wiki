@@ -36,7 +36,7 @@ User=tomcat9
 Group=tomcat9
 
 Environment=CATALINA_PID=/opt/tomcat-latest/tomcat9.pid
-Environment=JAVA_HOME=/usr/lib/jvm/java-8-oracle # ORIG: java-1.8.0-openjdk-amd64
+Environment=JAVA_HOME=/usr/lib/jvm/java-8-oracle
 Environment=CATALINA_HOME=/opt/tomcat-latest
 Environment=CATALINA_BASE=/opt/tomcat-latest
 Environment="CATALINA_OPTS=-Xms512m -Xmx512m"
