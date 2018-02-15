@@ -159,3 +159,6 @@ application/x-protobuf;type=mapbox-vector
 ### Installer l'extension CSS Syling
 ### Installer l'extension YSLD Styling
 ### Installer l'extension Image Pyramid
+
+## Installation des extensions non officielles
+### Installer l'extension [Scripting](http://docs.geoserver.org/latest/en/user/community/scripting/installation.html) **Ne semble pas fonctionner**
