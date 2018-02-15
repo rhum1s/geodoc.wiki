@@ -86,3 +86,25 @@ sudo mv geoserver.war /opt/tomcat-latest/webapps/
 ```
 
 Apres quelques minutes aller sur [http://localhost:8080/geoserver](http://localhost:8080/geoserver)
+
+## Installation de Java Advanced Imaging (JAI) 
+
+__! Stopper Tomcat! __
+
+L’API Java Advanced Imaging (JAI) est une bibliothèque de manipulation d’image avancé construit par Sun. GeoServer nécessite que JAI travaille avec des couvertures et les exploite pour la génération de la sortie WMS. Par défaut, GeoServer GeoServer est livré avec la versione pure de Java JAI, mais l’installation de la version native JAI dans votre JDK / JRE augmentera les performances de traitement d’image de façon significative. ([source](http://geoserver.geo-solutions.it/edu/fr/install_run/jai_io_install.html))
+
+Télécharger le JAI [http://data.opengeo.org/suite/jai/](http://data.opengeo.org/suite/jai/) (attention 64 ou 32 bits)
+```bash
+wget http://data.opengeo.org/suite/jai/jai-***-lib-linux-amd64-jdk.bin
+```
+
+Déplacer le fichier dans le dossier contenant le JDK/JRE et l'executer
+```bash
+mv jai-***-lib-linux-amd64-jdk.bin /usr/lib/jvm/java-8-oracle/
+cd /usr/lib/jvm/java-8-oracle/
+$ sudo sh jai-1_1_3-lib-linux-i586-jdk.bin
+# accept license
+$ sudo rm jai-1_1_3-lib-linux-i586-jdk.bin
+```bash
+
+__ Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin__
