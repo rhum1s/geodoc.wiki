@@ -31,7 +31,7 @@ User=tomcat9
 Group=tomcat9
 
 Environment=CATALINA_PID=/opt/tomcat-latest/tomcat9.pid
-Environment=JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
+Environment=JAVA_HOME=/usr/lib/jvm/java-8-oracle # ORIG: java-1.8.0-openjdk-amd64
 Environment=CATALINA_HOME=/opt/tomcat-latest
 Environment=CATALINA_BASE=/opt/tomcat-latest
 Environment="CATALINA_OPTS=-Xms512m -Xmx512m"
@@ -42,6 +42,15 @@ ExecStop=/opt/tomcat-latest/bin/shutdown.sh
 
 [Install]
 WantedBy=multi-user.target
+
+
+
+
+Save the file, reload the systemd daemon, start the Tomcat server and enable it to start on boot
+systemctl daemon-reload
+systemctl start tomcat
+systemctl enable tomcat
+
 ```
 
 
