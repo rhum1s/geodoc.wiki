@@ -85,4 +85,4 @@ unzip geoserver-2.12.2-war.zip
 sudo mv geoserver.war /opt/tomcat-latest/webapps/
 ```
 
-Apres quelques minutes aller sur [localhost:8080/geoserver](localhost:8080/geoserver)
+Apres quelques minutes aller sur [http://localhost:8080/geoserver](http://localhost:8080/geoserver)
