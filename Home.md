@@ -54,5 +54,24 @@ systemctl enable tomcat
 ```
 Aller sur http://localhost:8080/
 
+### Configurer Tomcat9
+sudo vi /opt/tomcat-latest/conf/tomcat-users
+<role rolename="manager-gui"/>
+<role rolename="manager-script"/>
+<user username="***" password="***" roles="manager-gui, manager-script"/>
+
+Si soucis port aller sur 
+sudo vi /opt/tomcat-latest/conf/server.xml
+"<Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000" redirectPort="8443" />"
+
+Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9
+
+
+
+
+
+
+
+
 ## Archive geoserver
 unzip geoserver-2.12.2-war.zip
