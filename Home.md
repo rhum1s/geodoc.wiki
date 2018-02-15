@@ -52,7 +52,7 @@ systemctl start tomcat
 systemctl enable tomcat
 
 ```
-
+Aller sur http://localhost:8080/
 
 ## Archive geoserver
 unzip geoserver-2.12.2-war.zip
