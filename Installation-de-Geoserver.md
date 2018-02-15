@@ -116,6 +116,6 @@ jai_core-x.y.z.jar
 # jai_imageio-x.y.jar
 jai_codec-x.y.z.jar
 ```
-
+Redémarrer tomcat. Dans la page status de geoserver on doit lire "Native JAI 	true"
 
 
