@@ -74,4 +74,9 @@ Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9
 
 
 ## Archive geoserver
+Décompresser l'archive et déplacer le dossier war dans les webappp tomcat9
 unzip geoserver-2.12.2-war.zip
+sudo mv geoserver.war /opt/tomcat-latest/webapps/
+
+Apres quelques minutes aller sur
+localhost:8080/geoserver
