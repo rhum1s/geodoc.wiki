@@ -132,3 +132,17 @@ sudo mv geoserver-2.12.2-importer-plugin/*.jar /opt/tomcat-latest/webapps/geoser
 ```
 Redémarrer Geoserver et il devrait y avoir un menu import data en dessous de data
 
+Note: Pour se connecter à Oracle ou Microsoft SQL server il faut unstaller des drivers. Voir la [doc](http://docs.geoserver.org/latest/en/user/extensions/importer/formats.html) du module.
+
+
+### Installation de l'extension [monitor](http://docs.geoserver.org/latest/en/user/extensions/monitoring/installation.html)
+
+Télécharger l'extension et extraire les fichiers comme précédemment dans WEB-INF/lib
+
+```bash
+sudo mv *.jar /opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/
+```
+
+**Note ! 
+The Database Persistence function is packaged as a separate extension. If you plan to use it both the core “monitor” and “monitor-hibernate” extensions must be installed.** 
+
