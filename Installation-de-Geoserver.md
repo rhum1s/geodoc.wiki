@@ -153,4 +153,9 @@ application/json;type=geojson
 application/json;type=topojson
 application/x-protobuf;type=mapbox-vector
 ```
-   
+
+### Installer l'extension CSW
+### Installer l'extension WPS
+### Installer l'extension CSS Syling
+### Installer l'extension YSLD Styling
+### Installer l'extension Image Pyramid
