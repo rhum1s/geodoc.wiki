@@ -146,3 +146,21 @@ sudo mv *.jar /opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/
 **Note ! 
 The Database Persistence function is packaged as a separate extension. If you plan to use it both the core “monitor” and “monitor-hibernate” extensions must be installed.** 
 
+### Extension [Vector TIles](http://docs.geoserver.org/latest/en/user/extensions/vectortiles/index.html)
+
+To verify that the extension was installed successfully
+
+    Open the Web administration interface
+
+    Click Layers and select a vector layer
+
+    Click the Tile Caching tab
+
+    Scroll down to the section on Tile Formats. In addition to the standard GIF/PNG/JPEG formats, you should see the following:
+        application/json;type=geojson
+        application/json;type=topojson
+        application/x-protobuf;type=mapbox-vector
+
+    Vector tiles tile formats
+
+    If you don’t see these options, the extension did not install correctly.
