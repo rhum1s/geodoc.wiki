@@ -107,4 +107,15 @@ $ sudo sh jai-1_1_3-lib-linux-i586-jdk.bin
 $ sudo rm jai-1_1_3-lib-linux-i586-jdk.bin
 ```bash
 
+Once the installation is complete, you may optionally remove the original JAI files from the GeoServer WEB-INF/lib folder:
+! NOTE PAS FAIT MAIS A TESTER SI SOUCIS !
+```bash
+jai_core-x.y.z.jar
+# jai_imageio-x.y.jar
+jai_codec-x.y.z.jar
+```
+
+
+
 __ Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin__
+
