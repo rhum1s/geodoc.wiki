@@ -124,7 +124,7 @@ Redémarrer tomcat. Dans la page status de geoserver on doit lire "Native JAI 	t
 
 ## Installation des modules de Geoserver
 
-### Instalation de `[importer](http://docs.geoserver.org/latest/en/user/extensions/importer/index.html)`
+### Instalation de [importer](http://docs.geoserver.org/latest/en/user/extensions/importer/index.html)
 
 Télécharger l'extension à partir de la page suivante: http://geoserver.org/release/stable/
 ```bash
