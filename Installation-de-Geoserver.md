@@ -105,7 +105,9 @@ cd /usr/lib/jvm/java-8-oracle/
 $ sudo sh jai-1_1_3-lib-linux-i586-jdk.bin
 # accept license
 $ sudo rm jai-1_1_3-lib-linux-i586-jdk.bin
-```bash
+```
+
+**Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin**
 
 Once the installation is complete, you may optionally remove the original JAI files from the GeoServer WEB-INF/lib folder:
 **! NOTE PAS FAIT MAIS A TESTER SI SOUCIS !**
@@ -116,6 +118,4 @@ jai_codec-x.y.z.jar
 ```
 
 
-
-**Il est également possible d'installer OpenGeo JAI Image I/O mais ce n'est pas forcément recommandé. Voir les recommandations JAVA dans la doc Geoserver si besoin**
 
