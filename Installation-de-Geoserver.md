@@ -1,5 +1,9 @@
 # Didacticiel d'installation testé avec Geoserver 2.12.2, Java Oracle JRE 8 et Tomcat 9
 
+## Ressources utiles
+[Extensions Geoserver](http://docs.geoserver.org/latest/en/user/extensions/index.html#extensions)
+[Community Modules Geoserver](http://docs.geoserver.org/latest/en/user/community/index.html#community)
+
 ## Installation de Java (Oracle JRE 8)
 ```bash
 sudo add-apt-repository ppa:webupd8team/java
