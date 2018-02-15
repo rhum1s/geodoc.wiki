@@ -122,4 +122,13 @@ jai_codec-x.y.z.jar
 ```
 Redémarrer tomcat. Dans la page status de geoserver on doit lire "Native JAI 	true"
 
+## Installation des modules de Geoserver
+
+### Instalation de `[importer](http://docs.geoserver.org/latest/en/user/extensions/importer/index.html)`
+
+Télécharger l'extension à partir de la page suivante: http://geoserver.org/release/stable/
+```bash
+sudo mv geoserver-2.12.2-importer-plugin/*.jar /opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/
+```
+Redémarrer Geoserver et il devrait y avoir un menu import data en dessous de data
 
