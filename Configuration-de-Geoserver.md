@@ -25,9 +25,27 @@ sudo chmod 775 /opt/tomcat-latest/bin/setenv.sh
 # Restart and inspect then log to see the config vars
 sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.out
 
-
 ```
 
+Enable CORS
+
+Ouvrir le fichier web.xml et décommenter les lignes suivantes
+
+```bash
+sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml
+'
+<web-app>
+  <filter>
+      <filter-name>cross-origin</filter-name>
+      <filter-class>org.eclipse.jetty.servlets.CrossOriginFilter</filter-class>
+  </filter>
+  <filter-mapping>
+      <filter-name>cross-origin</filter-name>
+      <url-pattern>/*</url-pattern>
+  </filter-mapping>
+ </web-app>
+'
+```
 
 
 
