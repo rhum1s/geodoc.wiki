@@ -8,8 +8,9 @@ https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/
 ```bash
 sudo vi /opt/tomcat-latest/bin/setenv.sh
 '
-export CATALINA_OPTS="$CATALINA_OPTS -Xms512m"
-export CATALINA_OPTS="$CATALINA_OPTS -Xmx8192m"
+# Donner de la mémoire. Multiples de 1024 pour Xmx. Se référer à la doc pour description variables
+xport CATALINA_OPTS="$CATALINA_OPTS -Xms2048m"
+export CATALINA_OPTS="$CATALINA_OPTS -Xmx6144m"
 export CATALINA_OPTS="$CATALINA_OPTS -XX:MaxPermSize=256m"
 '
 sudo chown tomcat9:tomcat9 /opt/tomcat-latest/bin/setenv.sh
