@@ -91,6 +91,9 @@ Aller sur [http://localhost:8080/](http://localhost:8080/)
 **Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9**
 
 Permettre à connexion au manager à partir de nimporte quel hote
+
+** ||||||||||||||||||||||||||||||||||||||||||||||||| ** 
+ATTENTION PEUT ETRE PAS A FAIRE FAIRE P2 AVANT ET TESTER
 ```
 sudo vi /opt/tomcat-latest/conf/manager.xml
 ```
@@ -100,6 +103,8 @@ sudo vi /opt/tomcat-latest/conf/manager.xml
     <Valve className="org.apache.catalina.valves.RemoteAddrValve" allow="^.*$" />
 </Context>
 ```
+** ||||||||||||||||||||||||||||||||||||||||||||||||| **
+
 Editer les deux fichiers ci-dessous et commenter le code de cette maniere 
 
 ```sudo vi /opt/tomcat-latest/webapps/manager/META-INF/context.xml``` ```sudo vi /opt/tomcat-latest/webapps/host-manager/META-INF/context.xml```
