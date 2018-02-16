@@ -2,9 +2,23 @@ Commencer par changer l'utilisateur par defaut (admin geoserver)
 en en créant un nouveau appartenant au group admin (dans l'interface)
 
 # Configuration de la JVM Tomcat
-
 ## Ressources
 https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/
+
+```bash
+sudo vi /opt/tomcat-latest/bin/setenv.sh
+'
+export CATALINA_OPTS="$CATALINA_OPTS -Xms512m"
+export CATALINA_OPTS="$CATALINA_OPTS -Xmx8192m"
+export CATALINA_OPTS="$CATALINA_OPTS -XX:MaxPermSize=256m"
+'
+sudo chown tomcat9:tomcat9 /opt/tomcat-latest/bin/setenv.sh
+sudo chmod 775 /opt/tomcat-latest/bin/setenv.sh
+# Restart and inspect then log to see the config vars
+sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.out
+
+
+```
 
 
 
