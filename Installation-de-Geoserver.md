@@ -60,6 +60,14 @@ systemctl start tomcat
 systemctl enable tomcat
 ```
 
+**MEMO Gestion du serveur**
+ 1922  sudo systemctl stop tomcat
+ 1923  sudo systemctl start tomcat
+ 1928  sudo systemctl stop tomcat
+ 1939  sudo systemctl start tomcat
+ 1941  sudo systemctl status tomcat
+**|||**
+
 Configuration minimale 
 ```bash
 sudo vi /opt/tomcat-latest/conf/tomcat-users.xml
