@@ -11,4 +11,9 @@ en en créant un nouveau appartenant au group admin (dans l'interface)
 
 # TGDOD http://geoserver.geo-solutions.it/edu/fr/adv_gsconfig/gsproduction.html
 
-TODO: https://gis.stackexchange.com/questions/10428/geoserver-java-out-of-heap-space-how-do-i-increase-it
+# TODO: https://gis.stackexchange.com/questions/10428/geoserver-java-out-of-heap-space-how-do-i-increase-it
+
+#### TODO: comprendre les conf tomcat9 
+https://tomcat.apache.org/tomcat-9.0-doc/security-howto.html
+
+https://tomcat.apache.org/tomcat-9.0-doc/manager-howto.html
