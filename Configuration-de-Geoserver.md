@@ -29,7 +29,7 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 Enable CORS
 
-Ouvrir le fichier web.xml et décommenter les lignes suivantes
+Ouvrir le fichier web.xml et décommenter les lignes suivantes puis redémarer.
 
 ```bash
 sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml
