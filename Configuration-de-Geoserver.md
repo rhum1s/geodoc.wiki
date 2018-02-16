@@ -5,8 +5,8 @@ en en créant un nouveau appartenant au group admin (dans l'interface)
 
 https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/
 
-
-
+   
+   
 
 
 #### TODO http://docs.geoserver.org/stable/en/user/production/container.html
