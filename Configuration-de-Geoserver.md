@@ -15,6 +15,10 @@ export CATALINA_OPTS="$CATALINA_OPTS -XX:MaxPermSize=256m"
 export CATALINA_OPTS="$CATALINA_OPTS -XX:SoftRefLRUPolicyMSPerMB=36000"
 export CATALINA_OPTS="$CATALINA_OPTS -XX:+UseParallelGC"
 export CATALINA_OPTS="$CATALINA_OPTS --XX:+UseParNewGC"
+
+# Enable the Marlin rasterizer
+export CATALINA_OPTS="-Xbootclasspath/a:/opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/marlin-0.7.5-Unsafe.jar"
+export CATALINA_OPTS="-Dsun.java2d.renderer=org.marlin.pisces.MarlinRenderingEngine"
 '
 sudo chown tomcat9:tomcat9 /opt/tomcat-latest/bin/setenv.sh
 sudo chmod 775 /opt/tomcat-latest/bin/setenv.sh
@@ -23,6 +27,10 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 
 ```
+
+
+
+
 
 
 
