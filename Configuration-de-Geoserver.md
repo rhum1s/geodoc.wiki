@@ -2,8 +2,7 @@ Commencer par changer l'utilisateur par defaut (admin geoserver)
 en en créant un nouveau appartenant au group admin (dans l'interface)
 
 # Configuration de la JVM Tomcat
-## Ressources
-https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/
+POur modifier le paramètre "Memory Usage" dans Géoserver il faut configurer la JVM
 
 ```bash
 sudo vi /opt/tomcat-latest/bin/setenv.sh
