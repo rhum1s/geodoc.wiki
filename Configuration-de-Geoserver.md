@@ -3,14 +3,18 @@ en en créant un nouveau appartenant au group admin (dans l'interface)
 
 # Configuration de la JVM Tomcat
 POur modifier le paramètre "Memory Usage" dans Géoserver il faut configurer la JVM
+Se référer à la doc pour les paramètres http://docs.geoserver.org/latest/en/user/production/container.html#optimize-your-jvm
 
 ```bash
 sudo vi /opt/tomcat-latest/bin/setenv.sh
 '
-# Donner de la mémoire. Multiples de 1024 pour Xmx. Se référer à la doc pour description variables
-xport CATALINA_OPTS="$CATALINA_OPTS -Xms2048m"
-export CATALINA_OPTS="$CATALINA_OPTS -Xmx6144m"
+export CATALINA_OPTS="$CATALINA_OPTS -Xms2048m"
+export CATALINA_OPTS="$CATALINA_OPTS -Xmx3072m"
 export CATALINA_OPTS="$CATALINA_OPTS -XX:MaxPermSize=256m"
+
+export CATALINA_OPTS="$CATALINA_OPTS -XX:SoftRefLRUPolicyMSPerMB=36000"
+export CATALINA_OPTS="$CATALINA_OPTS -XX:+UseParallelGC"
+export CATALINA_OPTS="$CATALINA_OPTS --XX:+UseParNewGC"
 '
 sudo chown tomcat9:tomcat9 /opt/tomcat-latest/bin/setenv.sh
 sudo chmod 775 /opt/tomcat-latest/bin/setenv.sh
