@@ -82,6 +82,18 @@ Aller sur [http://localhost:8080/](http://localhost:8080/)
 
 **Les processus java tomcat9 seront visibles sous htop par l'utilisateur tomcat9**
 
+Permettre à connexion au manager à partir de nimporte quel hote
+```
+sudo vi /opt/tomcat-latest/conf/manager.xml
+```
+```
+<Context privileged="true" antiResourceLocking="false" 
+         docBase="/opt/tomcat-latest/webapps/manager">
+    <Valve className="org.apache.catalina.valves.RemoteAddrValve" allow="^.*$" />
+</Context>
+```
+
+
 ## Installation de geoserver WebARchive
 Télécharger puis décompresser l'archive et déplacer le dossier .war dans les webappp tomcat9
 ```bash
