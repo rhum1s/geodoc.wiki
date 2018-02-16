@@ -100,7 +100,22 @@ sudo vi /opt/tomcat-latest/conf/manager.xml
     <Valve className="org.apache.catalina.valves.RemoteAddrValve" allow="^.*$" />
 </Context>
 ```
+Editer les deux fichiers ci-dessous et commenter le code de cette maniere 
 
+```sudo vi /opt/tomcat-latest/webapps/manager/META-INF/context.xml``` ```sudo vi /opt/tomcat-latest/webapps/host-manager/META-INF/context.xml```
+
+```
+<Context antiResourceLocking="false" privileged="true" >
+    <!--
+    <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />
+    -->
+</Context>
+```
+Redémarrer
+sudo systemctl restart tomcat
+
+Il est maintenant possible de se connecter au maager de tomcat depuis nimporte quel client
 
 ## Installation de geoserver WebARchive
 Télécharger puis décompresser l'archive et déplacer le dossier .war dans les webappp tomcat9
