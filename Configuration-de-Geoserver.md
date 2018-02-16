@@ -47,6 +47,8 @@ sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml
 '
 ```
 
+# Mémoire géowebCache
+
 
 
 
