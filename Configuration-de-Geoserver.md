@@ -1,11 +1,19 @@
-# Configuration de Geoserver (2.12.2)
-
 Commencer par changer l'utilisateur par defaut (admin geoserver)
 en en créant un nouveau appartenant au group admin (dans l'interface)
 
+# Configuration de la JVM Tomcat
+
+## Ressources
 https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/
 
-   
+
+
+
+
+
+ 
+ 
+
    
 
 
