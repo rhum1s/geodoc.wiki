@@ -91,9 +91,57 @@ Dans le même fichier décommenter les lignes suivantes (en ayant supprimé le c
 
 
 # Changer le répertoire des données (**Sécurité**)
-Dans le fichier web.xml
+
+`/webapps/geoserver/data`
+
+Pour pouvoir faire plus facilement les updates de geoserver, il faut avoir les données et les conf en dehors de l'alication principale. 
+
+```bash
+# Déplacer le dossier et son contenu puis le renommer
+sudo mv /opt/tomcat-latest/webapps/geoserver/data /
+sudo mv /data /geoserver
+
+# Affecter les droits à tomcat
+sudo chown -R tomcat9:tomcat9 /geoserver
+sudo chmod 775 -R /geoserver
+```
+
+ajouter le code suivant au fichier `sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml`
+```xml
+  <context-param>
+    <param-name>GEOSERVER_DATA_DIR</param-name>
+    <param-value>/**/**/geoserver_data</param-value>
+  </context-param>
+```
+Rédémarer tomcat
+
+
+
+
+
+
+
+
+
+
+
 
 **TODO: http://docs.geoserver.org/latest/en/user/geowebcache/config.html
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Installation des modules de Geoserver
 
