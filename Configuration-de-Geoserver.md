@@ -105,12 +105,11 @@ sudo mv /data /geoserver
 sudo chown -R tomcat9:tomcat9 /geoserver
 sudo chmod 775 -R /geoserver
 ```
-
 ajouter le code suivant au fichier `sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml`
 ```xml
   <context-param>
     <param-name>GEOSERVER_DATA_DIR</param-name>
-    <param-value>/**/**/geoserver_data</param-value>
+    <param-value>/geoserver</param-value>
   </context-param>
 ```
 Rédémarer tomcat
