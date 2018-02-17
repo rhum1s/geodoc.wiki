@@ -122,7 +122,7 @@ sudo systemctl restart tomcat
 
 Il est maintenant possible de se connecter au maager de tomcat depuis nimporte quel client
 
-## Installation de geoserver WebARchive
+## Déploiement de geoserver (WebARchive)
 Télécharger puis décompresser l'archive et déplacer le dossier .war dans les webappp tomcat9
 ```bash
 unzip geoserver-2.12.2-war.zip
@@ -161,6 +161,8 @@ jai_core-x.y.z.jar
 jai_codec-x.y.z.jar
 ```
 Redémarrer tomcat. Dans la page status de geoserver on doit lire "Native JAI 	true"
+
+
 
 ## Installation des modules de Geoserver
 
