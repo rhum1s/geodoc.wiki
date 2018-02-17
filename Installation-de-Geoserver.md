@@ -122,6 +122,8 @@ sudo systemctl restart tomcat
 
 Il est maintenant possible de se connecter au maager de tomcat depuis nimporte quel client
 
+
+
 ## Déploiement de geoserver (WebARchive)
 Télécharger puis décompresser l'archive et déplacer le dossier .war dans les webappp tomcat9
 ```bash
@@ -162,45 +164,3 @@ jai_codec-x.y.z.jar
 ```
 Redémarrer tomcat. Dans la page status de geoserver on doit lire "Native JAI 	true"
 
-
-
-## Installation des modules de Geoserver
-
-### Instalation de [importer](http://docs.geoserver.org/latest/en/user/extensions/importer/index.html)
-
-Télécharger l'extension à partir de la page suivante: http://geoserver.org/release/stable/
-```bash
-sudo mv geoserver-2.12.2-importer-plugin/*.jar /opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/
-```
-Redémarrer Geoserver et il devrait y avoir un menu import data en dessous de data
-
-Note: Pour se connecter à Oracle ou Microsoft SQL server il faut unstaller des drivers. Voir la [doc](http://docs.geoserver.org/latest/en/user/extensions/importer/formats.html) du module.
-
-
-### Installation de l'extension [monitor](http://docs.geoserver.org/latest/en/user/extensions/monitoring/installation.html)
-
-Télécharger l'extension et extraire les fichiers comme précédemment dans WEB-INF/lib
-
-```bash
-sudo mv *.jar /opt/tomcat-latest/webapps/geoserver/WEB-INF/lib/
-```
-
-**Note ! 
-The Database Persistence function is packaged as a separate extension. If you plan to use it both the core “monitor” and “monitor-hibernate” extensions must be installed.** 
-
-### Extension [Vector TIles](http://docs.geoserver.org/latest/en/user/extensions/vectortiles/index.html)
-Vérifier les formats de sortie cache des couches wfs
-```bash
-application/json;type=geojson
-application/json;type=topojson
-application/x-protobuf;type=mapbox-vector
-```
-
-### Installer l'extension CSW
-### Installer l'extension WPS
-### Installer l'extension CSS Syling
-### Installer l'extension YSLD Styling
-### Installer l'extension Image Pyramid
-
-## Installation des extensions non officielles
-### Installer l'extension [Scripting](http://docs.geoserver.org/latest/en/user/community/scripting/installation.html) **Ne semble pas fonctionner**
