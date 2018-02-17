@@ -36,6 +36,12 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 Provoque une erreur qui empeche geoserver de se lancer
 
+
+AUTRE 
+
+
+
+
 <filter>
   <filter-name>CorsFilter</filter-name>
   <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
