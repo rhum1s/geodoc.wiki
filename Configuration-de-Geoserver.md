@@ -29,7 +29,17 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 Enable CORS
 
-**_________________________________________________________________________________**
+**_____________________________________________________________________**
+
+**_____________________________________________________________________**
+
+Provoque une erreur qui empeche geoserver de se lancer
+
+
+**_____________________________________________________________________**
+
+**_____________________________________________________________________**
+
 
 Ouvrir le fichier web.xml et décommenter les lignes suivantes puis redémarer.
 
