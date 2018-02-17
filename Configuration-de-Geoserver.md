@@ -29,6 +29,8 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 Enable CORS
 
+**_________________________________________________________________________________**
+
 Ouvrir le fichier web.xml et décommenter les lignes suivantes puis redémarer.
 
 ```bash
