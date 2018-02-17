@@ -123,9 +123,8 @@ Rédémarer tomcat
 
 
 
-
-
-**TODO: http://docs.geoserver.org/latest/en/user/geowebcache/config.html
+# Configurer GéoWebCache
+**TODO:** http://docs.geoserver.org/latest/en/user/geowebcache/config.html
 
 
 
