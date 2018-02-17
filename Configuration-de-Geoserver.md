@@ -28,20 +28,10 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 ```
 
 # Enable CORS
+__ ATTENTION - La modification proposée par défaut peut faire planter géoserver et l'empecher de démarrer. La configuration directement ci-dessous est à préférer à la numéro 2.__
 
-
-**_____________________________________________________________________**
-
-**_____________________________________________________________________**
-
-Provoque une erreur qui empeche geoserver de se lancer
-
-
-AUTRE 
-
-
-
-
+Ouvrir le fichier /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml et ajouter le code suivant dans la partie mantionant '*cross*'
+```
 <filter>
   <filter-name>CorsFilter</filter-name>
   <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
@@ -50,28 +40,28 @@ AUTRE
   <filter-name>CorsFilter</filter-name>
   <url-pattern>/*</url-pattern>
 </filter-mapping>
-**_____________________________________________________________________**
-
-**_____________________________________________________________________**
-
-
-Ouvrir le fichier web.xml et décommenter les lignes suivantes puis redémarer.
-
-```bash
-sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml
+```
 '
-<web-app>
+Solutiuon 2 - Si la solution 1 n'a pas fonctionnée:
+
+Dans le même fichier décommenter les lignes suivantes (en ayant supprimé le code de la solutionn 1)
+
   <filter>
       <filter-name>cross-origin</filter-name>
       <filter-class>org.eclipse.jetty.servlets.CrossOriginFilter</filter-class>
   </filter>
+  ...
   <filter-mapping>
       <filter-name>cross-origin</filter-name>
       <url-pattern>/*</url-pattern>
   </filter-mapping>
- </web-app>
 '
-```
+
+AUTRE 
+
+
+
+
 
 # Mémoire géowebCache JAI Maximum Memory
 **TODO**
