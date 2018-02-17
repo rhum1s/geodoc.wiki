@@ -27,7 +27,8 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 ```
 
-Enable CORS
+# Enable CORS
+
 
 **_____________________________________________________________________**
 
@@ -67,6 +68,8 @@ sudo vi /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml
 
 # Changer le répertoire des données (**Sécurité**)
 Dans le fichier web.xml
+
+**TODO: http://docs.geoserver.org/latest/en/user/geowebcache/config.html
 
 ## Installation des modules de Geoserver
 
