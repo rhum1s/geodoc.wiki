@@ -27,11 +27,11 @@ sudo systemctl restart tomcat ; sudo tail -f /opt/tomcat-latest/logs/catalina.ou
 
 ```
 
-# Enable CORS
-__ ATTENTION - La modification proposée par défaut peut faire planter géoserver et l'empecher de démarrer. La configuration directement ci-dessous est à préférer à la numéro 2.__
+# Enable CORS côté geoserver
+**Attention - La modification proposée par défaut peut faire planter géoserver et l'empecher de démarrer. La configuration directement ci-dessous est à préférer à la numéro 2.**
 
 Ouvrir le fichier /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml et ajouter le code suivant dans la partie mantionant '*cross*'
-```
+```bash
 <filter>
   <filter-name>CorsFilter</filter-name>
   <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
@@ -40,10 +40,9 @@ Ouvrir le fichier /opt/tomcat-latest/webapps/geoserver/WEB-INF/web.xml et ajoute
   <filter-name>CorsFilter</filter-name>
   <url-pattern>/*</url-pattern>
 </filter-mapping>
-```
+
 '
 Solutiuon 2 - Si la solution 1 n'a pas fonctionnée:
-
 Dans le même fichier décommenter les lignes suivantes (en ayant supprimé le code de la solutionn 1)
 
   <filter>
@@ -56,9 +55,31 @@ Dans le même fichier décommenter les lignes suivantes (en ayant supprimé le c
       <url-pattern>/*</url-pattern>
   </filter-mapping>
 '
+```
 
-AUTRE 
 
+# Enable CORS côté tomcat
+**FAIT MAIS PEUT ETRE PAS NECESSAIRE A TESTER EN SUPPRIMANT CETTE MODIF**
+
+`sudo vi /opt/tomcat-latest/conf/web.xml`
+
+```xml
+     <!-- ================== Built In Filter Definitions ===================== -->
+
+      ...
+
+     <filter>
+       <filter-name>CorsFilter</filter-name>
+       <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+     </filter>
+     <filter-mapping>
+       <filter-name>CorsFilter</filter-name>
+       <url-pattern>/*</url-pattern>
+     </filter-mapping>
+
+    <!-- ==================== Built In Filter Mappings ====================== -->
+``` 
+**Be aware, though, that Firefox does not like Access-Control-Allow-Origin: * and requests with credentials (cookies): when responding to a credentialed request, server must specify a domain, and cannot use wild carding.**
 
 
 
