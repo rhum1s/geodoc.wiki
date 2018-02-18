@@ -81,6 +81,36 @@ Dans le même fichier décommenter les lignes suivantes (en ayant supprimé le c
 ``` 
 **Be aware, though, that Firefox does not like Access-Control-Allow-Origin: * and requests with credentials (cookies): when responding to a credentialed request, server must specify a domain, and cannot use wild carding.**
 
+# Test CORS 
+
+Pour tester un flux WFS geoserver en GeoJson:
+```
+http://192.168.205.130:8080/geoserver/wfs?service=wfs&version=2.0.0&request=GetFeature&typeNames=tiger:poly_landmarks&outputFormat=application%2Fjson
+```
+
+Copier le code suivant dans un fichier index.php
+```php
+
+
+```
+
+Lancer le script sur un client local, distant, ...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
