@@ -88,10 +88,58 @@ Pour tester un flux WFS geoserver en GeoJson:
 http://192.168.205.130:8080/geoserver/wfs?service=wfs&version=2.0.0&request=GetFeature&typeNames=tiger:poly_landmarks&outputFormat=application%2Fjson
 ```
 
-Copier le code suivant dans un fichier index.php
+Pour tester à partir d'un client leaflet lancer le script suivant sur un serveur web local, distant, ...
 ```php
+<html>
+<head>
+  <title>Test WFS CORS</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.1/dist/leaflet.css"
+      integrity="sha512-Rksm5RenBEKSKFjgI3a41vrjkw4EVPlJ3+OiI65vTjIdo9brlAacEuKOiQ5OFh7cOI1bkDwLqdLw3Zg0cRJAAQ=="
+      crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.3.1/dist/leaflet.js"
+      integrity="sha512-/Nsx9X4HebavoBvEBuyp3I7od5tA0UzAxs+j83KgC8PU0kgB4XiK4Lfe4y4cgBtaRJQEIFCW+oC506aPT2L1zw=="
+      crossorigin=""></script>
+    <script src="http://code.jquery.com/jquery-3.3.1.min.js"
+      integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+      crossorigin="anonymous"></script>
+  <style>#map{ height: 100% }</style>
 
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    var wfs_address = "http://localhost:8080/geoserver/wfs?service=wfs&version=2.0.0";
+  
+  // initialize the map
+  var map = L.map('map').setView([40.771133, -73.974187], 12);
+    var urlbasemap = 'https://{s}.tiles.mapbox.com/v3/aj.map-zfwsdp9f/{z}/{x}/{y}.png'; // AJ Ashton's Terrain Grey
+    var attrib = '&copy; Mapbox';
+    L.tileLayer(urlbasemap, {
+            name: "fond",
+            attribution: attrib,
+            opacity: 0.75
+    }).addTo(map);
 
+function create_wfs_layer(){   
+    
+    $.ajax({
+        url: wfs_address + "&request=GetFeature&typeNames=tiger:poly_landmarks&outputFormat=application%2Fjson",
+        datatype: 'json',
+        jsonCallback: 'getJson',
+        success: function (data) {
+            layer = L.geoJSON(data, {
+                name: 'nom',                
+            });     
+            layer.addTo(map);
+            
+        },
+    });    
+};
+create_wfs_layer();
+
+  </script>
+</body>
+</html>
 ```
 
 Lancer le script sur un client local, distant, ...
